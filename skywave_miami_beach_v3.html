@@ -1,0 +1,998 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ocean:#0077b6;--ocean2:#023e8a;--ocean3:#48cae4;
+  --sand:#f4a261;--sand2:#e9c46a;--coral:#e76f51;
+  --white:#fff;--offwhite:#fafbfc;--dark:#0a1628;
+  --text:#1a2332;--muted:#64748b;--border:rgba(0,0,0,0.08)
+}
+body{font-family:'Inter',sans-serif;background:var(--offwhite);color:var(--text);min-height:100vh;overflow-x:hidden;direction:rtl}
+
+/* NAV */
+#nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(255,255,255,0.95);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--dark)}
+.nav-logo-icon{width:36px;height:36px;background:var(--ocean);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.nav-logo span{color:var(--ocean)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--ocean)}
+.nav-btns{display:flex;gap:10px}
+.nbtn{padding:9px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.nbtn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+.nbtn-ghost:hover{border-color:var(--ocean);color:var(--ocean)}
+.nbtn-fill{background:var(--ocean);border:1px solid var(--ocean);color:#fff}
+.nbtn-fill:hover{background:var(--ocean2)}
+
+/* HERO - SVG beach scene */
+#hero{position:relative;overflow:hidden}
+
+/* SEARCH PANEL */
+#search-panel{background:#fff;border-bottom:1px solid var(--border);padding:28px 40px}
+.sp-tabs{display:flex;gap:4px;margin-bottom:22px}
+.sp-tab{padding:9px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid transparent;color:var(--muted);background:transparent;transition:all .2s;font-family:'Inter',sans-serif}
+.sp-tab.on{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.sp-grid{display:grid;grid-template-columns:1fr 44px 1fr 1fr 1fr;gap:0;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;background:#fff}
+.sp-field{display:flex;flex-direction:column;padding:14px 18px;border-left:1px solid var(--border);cursor:pointer;transition:background .15s}
+.sp-field:first-child{border-left:none}
+.sp-field:hover{background:#f8faff}
+.sp-field.focus{background:#f0f7ff}
+.sp-lbl{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.sp-val{font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-sub{font-size:11px;color:#94a3b8;margin-top:3px}
+.sp-input{border:none;outline:none;font-size:15px;font-weight:500;color:var(--text);font-family:'Inter',sans-serif;background:transparent;width:100%}
+.sp-input::placeholder{color:#94a3b8;font-weight:400}
+.swap-cell{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--border);background:#fafbfc;cursor:pointer;transition:background .15s}
+.swap-cell:hover{background:#f0f7ff}
+.swap-ico{width:28px;height:28px;border:1.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ocean);transition:transform .3s;background:#fff}
+.swap-cell:hover .swap-ico{transform:rotate(180deg)}
+.sp-bottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pax-box{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 16px}
+.pax-lbl{font-size:13px;color:var(--muted)}
+.pax-ctrl{display:flex;align-items:center;gap:8px}
+.pbtn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);background:#fff;color:var(--ocean);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'Inter',sans-serif;font-weight:600;line-height:1}
+.pbtn:hover{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.pnum{font-size:15px;font-weight:600;min-width:20px;text-align:center;color:var(--text)}
+.cls-group{display:flex;gap:6px}
+.cls-btn{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);color:var(--muted);background:transparent;transition:all .2s;font-family:'Inter',sans-serif}
+.cls-btn.on{background:#eff6ff;border-color:var(--ocean);color:var(--ocean)}
+.search-go{background:var(--ocean);color:#fff;border:none;border-radius:10px;padding:14px 32px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .25s;white-space:nowrap;margin-right:auto}
+.search-go:hover{background:var(--ocean2);transform:translateY(-1px)}
+
+/* DESTINATIONS */
+#destinations{padding:56px 40px}
+.section-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ocean);font-weight:600;margin-bottom:8px}
+.section-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.section-sub{font-size:15px;color:var(--muted);margin-bottom:32px}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dcard{border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .3s;position:relative;height:220px}
+.dcard:hover{transform:translateY(-4px)}
+.dcard-img{width:100%;height:100%;object-fit:cover}
+.dcard-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(2,30,70,0.78) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px}
+.dcard-city{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:2px}
+.dcard-country{font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:10px}
+.dcard-price{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.25);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#fff}
+.dcard-badge{position:absolute;top:12px;right:12px;background:var(--coral);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+
+/* FLIGHTS RESULTS */
+#results-section{padding:0 40px 40px;display:none}
+.res-header{display:flex;align-items:center;justify-content:space-between;padding:28px 0 20px}
+.res-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--dark)}
+.filter-bar{display:flex;gap:8px}
+.fbtn{padding:8px 16px;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.fbtn:hover,.fbtn.on{background:#eff6ff;border-color:var(--ocean);color:var(--ocean)}
+.fcard{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:0;margin-bottom:12px;transition:all .25s;overflow:hidden}
+.fcard:hover{border-color:var(--ocean);transform:translateY(-1px)}
+.fcard.top-pick{border-color:#0077b6;border-width:2px}
+.fcard-top-badge{background:var(--ocean);color:#fff;font-size:11px;font-weight:600;padding:6px 16px;letter-spacing:0.5px}
+.fcard-body{display:grid;grid-template-columns:200px 1fr 180px;gap:0;align-items:center}
+.fcard-airline{padding:20px 20px;display:flex;align-items:center;gap:12px;border-left:1px solid var(--border)}
+.al-badge{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.al1{background:#eff6ff;color:var(--ocean)}
+.al2{background:#f0fdf4;color:#16a34a}
+.al3{background:#faf5ff;color:#7c3aed}
+.al4{background:#fff7ed;color:#ea580c}
+.al-name{font-size:14px;font-weight:600;color:var(--text)}
+.al-num{font-size:11px;color:var(--muted);margin-top:2px}
+.fcard-route{padding:20px 28px;display:flex;align-items:center;gap:4px}
+.rt{font-size:26px;font-weight:700;font-family:'Playfair Display',serif;color:var(--dark)}
+.rc{font-size:11px;color:var(--muted);margin-top:3px;text-align:center}
+.rline-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 18px}
+.rdur{font-size:12px;color:var(--muted)}
+.rline{width:100%;height:1px;background:#e2e8f0;position:relative;display:flex;align-items:center;justify-content:center}
+.rline::before,.rline::after{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:var(--ocean)}
+.rline::before{right:0}
+.rline::after{left:0}
+.rplane-ico{background:#fff;padding:0 6px;font-size:14px;position:relative;z-index:1}
+.rstop{font-size:11px;color:var(--muted)}
+.fcard-price{padding:20px 20px;text-align:center;border-right:1px solid var(--border)}
+.price-main{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--ocean)}
+.price-per{font-size:11px;color:var(--muted);margin-bottom:4px}
+.price-total{font-size:12px;color:var(--text);font-weight:500;margin-bottom:14px}
+.book-btn{background:var(--ocean);color:#fff;border:none;border-radius:9px;padding:10px 24px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;width:100%}
+.book-btn:hover{background:var(--ocean2)}
+.fcard-tags{padding:0 20px 14px;display:flex;gap:6px;flex-wrap:wrap}
+.ftag{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.ftag.g{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.ftag.b{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.ftag.o{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+
+/* BOOKING */
+#booking-section{padding:0 40px 40px;display:none}
+.bk-back{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;margin-bottom:24px;transition:all .2s;display:flex;align-items:center;gap:6px}
+.bk-back:hover{border-color:var(--ocean);color:var(--ocean)}
+.bk-layout{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.bk-main{background:#fff;border:1.5px solid var(--border);border-radius:16px;overflow:hidden}
+.bk-header{background:var(--ocean);padding:24px 28px;color:#fff}
+.bk-header-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:4px}
+.bk-header-sub{font-size:13px;opacity:0.8}
+.bk-flight-strip{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.12);border-radius:10px;padding:14px 16px;margin-top:16px}
+.bfs-city{font-size:20px;font-weight:700}
+.bfs-arrow{font-size:18px;opacity:0.7}
+.bfs-det{font-size:12px;opacity:0.7;margin-top:2px}
+.bk-body{padding:28px}
+.step-indicator{display:flex;gap:0;margin-bottom:28px}
+.step{display:flex;align-items:center;gap:8px;flex:1}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;transition:all .2s}
+.step-num.done{background:var(--ocean);color:#fff}
+.step-num.cur{background:#eff6ff;color:var(--ocean);border:2px solid var(--ocean)}
+.step-num.todo{background:#f1f5f9;color:var(--muted)}
+.step-lbl{font-size:12px;font-weight:500}
+.step-lbl.done{color:var(--ocean)}
+.step-lbl.cur{color:var(--text)}
+.step-lbl.todo{color:var(--muted)}
+.step-line{height:1px;flex:1;background:#e2e8f0}
+.step-line.done{background:var(--ocean)}
+.form-sec-title{font-size:13px;font-weight:600;color:var(--ocean);letter-spacing:0.3px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid #f0f7ff}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.fi{width:100%;background:#f8fafc;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;transition:border-color .2s;outline:none}
+.fi:focus{border-color:var(--ocean);background:#fff}
+.fi::placeholder{color:#94a3b8}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card-input-group{position:relative}
+.card-type{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+.card-inp{padding-left:40px!important}
+.next-btn{width:100%;background:var(--ocean);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-top:8px}
+.next-btn:hover{background:var(--ocean2)}
+.prev-btn{width:100%;background:transparent;color:var(--ocean);border:1.5px solid var(--ocean);border-radius:10px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;margin-top:8px}
+.prev-btn:hover{background:#eff6ff}
+.order-sidebar{background:#fff;border:1.5px solid var(--border);border-radius:16px;overflow:hidden;position:sticky;top:90px}
+.os-header{background:#0a1628;padding:20px;color:#fff}
+.os-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.os-sub{font-size:12px;opacity:0.6}
+.os-body{padding:20px}
+.os-flight{background:#f8fafc;border-radius:10px;padding:14px;margin-bottom:16px}
+.os-flight-route{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.os-city{font-size:18px;font-weight:700;font-family:'Playfair Display',serif;color:var(--dark)}
+.os-arr{color:var(--ocean)}
+.os-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:3px 0}
+.os-divider{height:1px;background:var(--border);margin:14px 0}
+.os-pax-item{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid #f1f5f9}
+.os-pax-item:last-child{border-bottom:none}
+.os-pax-lbl{color:var(--muted)}
+.os-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:4px;border-top:2px solid var(--border)}
+.os-total-lbl{font-size:14px;font-weight:600;color:var(--text)}
+.os-total-price{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--ocean)}
+.trust-badges{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.tbadge{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.tbadge-dot{width:6px;height:6px;border-radius:50%;background:#16a34a}
+
+/* STEPPER VIEWS */
+.step-view{display:none}
+.step-view.on{display:block}
+
+/* CONFIRM */
+#confirm-section{padding:40px;display:none;text-align:center}
+.conf-wrap{max-width:580px;margin:0 auto}
+.conf-check{width:88px;height:88px;border-radius:50%;background:#f0fdf4;border:3px solid #16a34a;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:40px}
+.conf-title{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.conf-sub{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:36px}
+.e-ticket{background:#fff;border:2px dashed var(--ocean);border-radius:20px;padding:30px 36px;text-align:right;margin-bottom:28px;position:relative;overflow:hidden}
+.et-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #f1f5f9}
+.et-airline{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark)}
+.et-ref{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.et-refnum{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ocean)}
+.et-route{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.et-city{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--dark)}
+.et-code{font-size:12px;color:var(--muted)}
+.et-arrow{color:var(--ocean);font-size:24px}
+.et-row{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-top:1px solid #f8fafc}
+.et-row-lbl{color:var(--muted)}
+.et-row-val{font-weight:600;color:var(--text)}
+.et-total{display:flex;justify-content:space-between;align-items:center;padding-top:14px;margin-top:4px;border-top:2px solid var(--ocean)}
+.et-total-lbl{font-size:15px;font-weight:600}
+.et-total-price{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--ocean)}
+.barcode{display:flex;justify-content:center;gap:2px;margin-top:16px;opacity:0.5}
+.bc-bar{height:36px;background:var(--dark);border-radius:1px}
+.new-btn{background:var(--ocean);color:#fff;border:none;border-radius:10px;padding:14px 40px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.new-btn:hover{background:var(--ocean2)}
+
+/* SERVICES */
+#services{background:#fff;border-top:1px solid var(--border);padding:48px 40px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{text-align:center;padding:20px 16px}
+.svc-ico{width:50px;height:50px;border-radius:14px;background:#eff6ff;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px}
+.svc-name{font-size:14px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* FOOTER */
+#footer{background:#0a1628;color:#fff;padding:48px 40px 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.footer-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:12px}
+.footer-logo span{color:var(--ocean3)}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;max-width:240px}
+.footer-col-h{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ocean3);margin-bottom:14px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:22px;display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-disc{font-size:11px;color:rgba(255,255,255,0.2);max-width:380px;text-align:left}
+
+@media(max-width:640px){
+  #nav{padding:0 16px}.nav-links{display:none}
+  #search-panel{padding:16px}
+  .sp-grid{grid-template-columns:1fr 36px 1fr}
+  .sp-bottom{flex-direction:column;align-items:stretch}
+  .search-go{width:100%}
+  #destinations{padding:32px 16px}
+  .dest-grid{grid-template-columns:1fr 1fr}
+  .dcard{height:160px}
+  #results-section{padding:0 16px 32px}
+  .fcard-body{grid-template-columns:1fr}
+  .fcard-airline,.fcard-price{border:none}
+  #booking-section{padding:0 16px 32px}
+  .bk-layout{grid-template-columns:1fr}
+  .frow,.frow3{grid-template-columns:1fr}
+  #confirm-section{padding:24px 16px}
+  .e-ticket{padding:20px 20px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  #footer{padding:32px 16px 20px}
+}
+</style>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">✈</div>
+    Sky<span>Wave</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">الرحلات</a></li>
+    <li><a href="#">العروض</a></li>
+    <li><a href="#">وجهاتنا</a></li>
+    <li><a href="#">برنامج النقاط</a></li>
+    <li><a href="#">تواصل معنا</a></li>
+  </ul>
+  <div class="nav-btns">
+    <button class="nbtn nbtn-ghost">تسجيل الدخول</button>
+    <button class="nbtn nbtn-fill" onclick="document.getElementById('search-panel').scrollIntoView({behavior:'smooth'})">احجز الآن</button>
+  </div>
+</nav>
+
+<!-- HERO: SVG BEACH SCENE -->
+<div id="hero">
+<svg width="100%" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" style="display:block">
+  <!-- SKY -->
+  <rect width="1200" height="500" fill="#87ceeb"/>
+  <rect width="1200" height="320" fill="#5ba8d4"/>
+  <rect width="1200" height="240" fill="#4a9cc8"/>
+  <rect width="1200" height="160" fill="#3a8db8"/>
+  <!-- SUN -->
+  <circle cx="900" cy="90" r="55" fill="#ffd166"/>
+  <circle cx="900" cy="90" r="44" fill="#ffdf88"/>
+  <!-- SUN RAYS -->
+  <g stroke="#ffd166" stroke-width="2" opacity="0.5">
+    <line x1="900" y1="18" x2="900" y2="2"/>
+    <line x1="900" y1="162" x2="900" y2="178"/>
+    <line x1="828" y1="90" x2="812" y2="90"/>
+    <line x1="972" y1="90" x2="988" y2="90"/>
+    <line x1="849" y1="39" x2="838" y2="28"/>
+    <line x1="951" y1="141" x2="962" y2="152"/>
+    <line x1="849" y1="141" x2="838" y2="152"/>
+    <line x1="951" y1="39" x2="962" y2="28"/>
+  </g>
+  <!-- CLOUDS -->
+  <g fill="white" opacity="0.85">
+    <ellipse cx="200" cy="80" rx="70" ry="28"/>
+    <ellipse cx="160" cy="88" rx="45" ry="22"/>
+    <ellipse cx="250" cy="88" rx="50" ry="22"/>
+    <ellipse cx="600" cy="60" rx="55" ry="20"/>
+    <ellipse cx="560" cy="68" rx="35" ry="16"/>
+    <ellipse cx="650" cy="68" rx="40" ry="16"/>
+    <ellipse cx="1050" cy="100" rx="60" ry="22"/>
+    <ellipse cx="1010" cy="108" rx="40" ry="18"/>
+    <ellipse cx="1100" cy="108" rx="45" ry="18"/>
+  </g>
+  <!-- OCEAN DEEP -->
+  <rect y="240" width="1200" height="160" fill="#0077b6"/>
+  <!-- OCEAN MID -->
+  <rect y="280" width="1200" height="120" fill="#0096c7"/>
+  <!-- OCEAN SHALLOW -->
+  <rect y="320" width="1200" height="80" fill="#48cae4"/>
+  <!-- OCEAN LIGHT -->
+  <rect y="360" width="1200" height="40" fill="#90e0ef"/>
+  <!-- WAVES -->
+  <path d="M0,310 Q100,295 200,310 Q300,325 400,310 Q500,295 600,310 Q700,325 800,310 Q900,295 1000,310 Q1100,325 1200,310 L1200,325 Q1100,340 1000,325 Q900,310 800,325 Q700,340 600,325 Q500,310 400,325 Q300,340 200,325 Q100,310 0,325Z" fill="rgba(255,255,255,0.18)"/>
+  <path d="M0,345 Q80,332 160,345 Q240,358 320,345 Q400,332 480,345 Q560,358 640,345 Q720,332 800,345 Q880,358 960,345 Q1040,332 1120,345 Q1160,338 1200,345 L1200,358 L0,358Z" fill="rgba(255,255,255,0.12)"/>
+  <!-- WAVE FOAM -->
+  <path d="M0,360 Q60,350 120,360 Q180,370 240,360 Q300,350 360,360 Q420,370 480,360 Q540,350 600,360 Q660,370 720,360 Q780,350 840,360 Q900,370 960,360 Q1020,350 1080,360 Q1140,370 1200,360 L1200,368 L0,368Z" fill="rgba(255,255,255,0.25)"/>
+  <!-- SAND -->
+  <path d="M0,390 Q200,375 400,382 Q600,390 800,378 Q1000,366 1200,380 L1200,500 L0,500Z" fill="#f4d49a"/>
+  <path d="M0,400 Q200,385 400,392 Q600,400 800,388 Q1000,376 1200,390 L1200,500 L0,500Z" fill="#f0c96a"/>
+  <!-- DRY SAND -->
+  <path d="M0,420 Q200,408 400,415 Q600,422 800,410 Q1000,398 1200,412 L1200,500 L0,500Z" fill="#e8b84b"/>
+  <!-- PALM TREE LEFT -->
+  <rect x="95" y="300" width="8" height="120" fill="#8B5E3C" rx="3"/>
+  <rect x="93" y="390" width="12" height="40" fill="#7a4f2d" rx="3"/>
+  <!-- Palm fronds L -->
+  <path d="M99,300 Q60,270 20,280" stroke="#2d6a4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M99,300 Q80,260 90,230" stroke="#40916c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M99,300 Q130,265 160,272" stroke="#52b788" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M99,300 Q115,275 140,260" stroke="#2d6a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M99,300 Q70,285 45,300" stroke="#40916c" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- palm leaves triangles L -->
+  <polygon points="99,300 20,275 45,295" fill="#40916c" opacity="0.8"/>
+  <polygon points="99,300 85,228 108,250" fill="#52b788" opacity="0.8"/>
+  <polygon points="99,300 158,268 140,285" fill="#2d6a4f" opacity="0.8"/>
+  <!-- PALM TREE RIGHT -->
+  <rect x="1095" y="295" width="10" height="130" fill="#8B5E3C" rx="3"/>
+  <rect x="1093" y="395" width="14" height="35" fill="#7a4f2d" rx="3"/>
+  <path d="M1100,295 Q1060,265 1025,278" stroke="#2d6a4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M1100,295 Q1082,255 1092,225" stroke="#40916c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M1100,295 Q1135,262 1165,270" stroke="#52b788" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M1100,295 Q1120,272 1150,258" stroke="#2d6a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <polygon points="1100,295 1022,273 1050,292" fill="#40916c" opacity="0.8"/>
+  <polygon points="1100,295 1086,222 1110,245" fill="#52b788" opacity="0.8"/>
+  <polygon points="1100,295 1163,266 1145,283" fill="#2d6a4f" opacity="0.8"/>
+  <!-- COCONUTS -->
+  <circle cx="92" cy="308" r="6" fill="#6d4c41"/>
+  <circle cx="106" cy="312" r="5" fill="#5d4037"/>
+  <circle cx="1096" cy="303" r="6" fill="#6d4c41"/>
+  <circle cx="1108" cy="307" r="5" fill="#5d4037"/>
+  <!-- BEACH UMBRELLA CENTER -->
+  <rect x="593" y="350" width="6" height="80" fill="#e0e0e0" rx="2"/>
+  <path d="M560,365 Q596,335 633,365" fill="#e63946" stroke="none"/>
+  <path d="M560,365 Q596,335 633,365" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="8,6"/>
+  <!-- UMBRELLA STRIPES -->
+  <path d="M596,336 Q575,352 565,367" stroke="#c1121f" stroke-width="3" fill="none"/>
+  <path d="M596,336 Q598,354 596,368" stroke="#c1121f" stroke-width="3" fill="none"/>
+  <path d="M596,336 Q618,352 630,366" stroke="#c1121f" stroke-width="3" fill="none"/>
+  <!-- BEACH CHAIR -->
+  <rect x="555" y="388" width="50" height="6" fill="#deb887" rx="3"/>
+  <rect x="558" y="394" width="44" height="4" fill="#c8a96e" rx="2"/>
+  <line x1="556" y1="394" x2="550" y2="410" stroke="#a0522d" stroke-width="3" stroke-linecap="round"/>
+  <line x1="604" y1="394" x2="610" y2="410" stroke="#a0522d" stroke-width="3" stroke-linecap="round"/>
+  <!-- BEACH BALL -->
+  <circle cx="660" cy="408" r="16" fill="#ff6b6b"/>
+  <path d="M646,402 Q660,390 674,402" stroke="white" stroke-width="2" fill="none"/>
+  <path d="M646,414 Q660,426 674,414" stroke="white" stroke-width="2" fill="none"/>
+  <line x1="660" y1="392" x2="660" y2="424" stroke="white" stroke-width="2"/>
+  <!-- SEAGULLS -->
+  <g stroke="#333" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M400,140 Q408,133 416,140"/>
+    <path d="M420,128 Q430,120 440,128"/>
+    <path d="M360,160 Q368,153 376,160"/>
+    <path d="M700,110 Q709,103 718,110"/>
+    <path d="M730,125 Q738,118 746,125"/>
+  </g>
+  <!-- SAILBOAT -->
+  <polygon points="750,260 760,200 770,260" fill="white" opacity="0.9"/>
+  <rect x="758" y="260" width="24" height="4" fill="#8B5E3C" rx="1"/>
+  <rect x="757" y="255" width="2" height="30" fill="#6b4c2a"/>
+  <!-- TEXT OVERLAY -->
+  <rect x="0" y="450" width="1200" height="50" fill="rgba(0,0,0,0.3)"/>
+  <text x="600" y="482" text-anchor="middle" fill="white" font-family="Playfair Display, serif" font-size="28" font-weight="700" letter-spacing="2">استمتع برحلتك من القاهرة إلى شواطئ ميامي الساحرة ✈</text>
+</svg>
+</div>
+
+<!-- SEARCH PANEL -->
+<div id="search-panel">
+  <div class="sp-tabs">
+    <button class="sp-tab on" onclick="setTab(this)">↔ ذهاب وإياب</button>
+    <button class="sp-tab" onclick="setTab(this)">→ ذهاب فقط</button>
+    <button class="sp-tab" onclick="setTab(this)">⊕ رحلة متعددة</button>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-field" style="border-left:none">
+      <div class="sp-lbl">من</div>
+      <input class="sp-input" id="from-in" value="القاهرة (CAI)" placeholder="المدينة أو المطار">
+      <div class="sp-sub">Cairo International Airport</div>
+    </div>
+    <div class="swap-cell" onclick="swapCities()">
+      <div class="swap-ico">⇄</div>
+    </div>
+    <div class="sp-field">
+      <div class="sp-lbl">إلى</div>
+      <input class="sp-input" id="to-in" value="ميامي (MIA)" placeholder="المدينة أو المطار">
+      <div class="sp-sub">Miami International Airport</div>
+    </div>
+    <div class="sp-field">
+      <div class="sp-lbl">تاريخ الذهاب</div>
+      <input type="date" class="sp-input" id="dep-in" style="cursor:pointer">
+      <div class="sp-sub" id="dep-day">الأحد</div>
+    </div>
+    <div class="sp-field">
+      <div class="sp-lbl">تاريخ العودة</div>
+      <input type="date" class="sp-input" id="ret-in" style="cursor:pointer">
+      <div class="sp-sub" id="ret-day">السبت</div>
+    </div>
+  </div>
+  <div class="sp-bottom">
+    <div class="pax-box">
+      <span class="pax-lbl">بالغون</span>
+      <div class="pax-ctrl">
+        <button class="pbtn" onclick="chg('a',-1)">−</button>
+        <span class="pnum" id="an">1</span>
+        <button class="pbtn" onclick="chg('a',1)">+</button>
+      </div>
+    </div>
+    <div class="pax-box">
+      <span class="pax-lbl">أطفال</span>
+      <div class="pax-ctrl">
+        <button class="pbtn" onclick="chg('k',-1)">−</button>
+        <span class="pnum" id="kn">0</span>
+        <button class="pbtn" onclick="chg('k',1)">+</button>
+      </div>
+    </div>
+    <div class="cls-group">
+      <button class="cls-btn on" onclick="setCls(this,'اقتصادية')">اقتصادية</button>
+      <button class="cls-btn" onclick="setCls(this,'أعمال')">أعمال</button>
+      <button class="cls-btn" onclick="setCls(this,'الأولى')">الدرجة الأولى</button>
+    </div>
+    <button class="search-go" onclick="doSearch()">🔍 ابحث عن رحلات</button>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-eyebrow">الأكثر طلباً هذا الموسم</div>
+  <div class="section-title">وجهات أمريكية رائعة</div>
+  <div class="section-sub">اكتشف أجمل المدن الأمريكية بأفضل الأسعار وأعلى معايير الراحة</div>
+  <div class="dest-grid">
+    <div class="dcard" onclick="quickGo('ميامي (MIA)')">
+      <div style="width:100%;height:100%;background:linear-gradient(180deg,#1da1c8 0%,#0e5f80 45%,#06324a 100%);position:relative">
+        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 400 220">
+          <rect width="400" height="220" fill="#2196b8"/>
+          <rect y="80" width="400" height="60" fill="#1a7fa0"/>
+          <rect y="120" width="400" height="40" fill="#45b8d4"/>
+          <rect y="150" width="400" height="30" fill="#80d4e8"/>
+          <path d="M0,160 Q50,148 100,160 Q150,172 200,160 Q250,148 300,160 Q350,172 400,160 L400,175 L0,175Z" fill="rgba(255,255,255,0.2)"/>
+          <rect y="175" width="400" height="45" fill="#e8c97a"/>
+          <rect x="30" y="90" width="5" height="90" fill="#6b4c2a" rx="2"/>
+          <polygon points="32,90 10,108 55,108" fill="#2d6a4f" opacity="0.9"/>
+          <polygon points="32,90 8,120 56,120" fill="#40916c" opacity="0.7"/>
+          <rect x="340" y="85" width="5" height="95" fill="#6b4c2a" rx="2"/>
+          <polygon points="342,85 320,103 365,103" fill="#2d6a4f" opacity="0.9"/>
+          <circle cx="250" cy="50" r="22" fill="#ffd166"/>
+          <rect x="180" y="100" width="180" height="80" fill="#0b4f70" rx="3" opacity="0.4"/>
+          <rect x="185" y="105" width="30" height="50" fill="#1a6f9a" rx="2"/>
+          <rect x="220" y="115" width="25" height="40" fill="#1a6f9a" rx="2"/>
+          <rect x="250" y="108" width="35" height="47" fill="#0d5a7e" rx="2"/>
+          <rect x="290" y="120" width="20" height="35" fill="#1a6f9a" rx="2"/>
+          <rect x="315" y="112" width="28" height="43" fill="#0d5a7e" rx="2"/>
+          <g fill="rgba(255,255,255,0.7)" font-size="7">
+          </g>
+        </svg>
+        <div class="dcard-overlay">
+          <div class="dcard-badge">الأكثر حجزاً</div>
+          <div class="dcard-city">ميامي</div>
+          <div class="dcard-country">Miami Beach · Florida, USA</div>
+          <div class="dcard-price">✦ يبدأ من $890</div>
+        </div>
+      </div>
+    </div>
+    <div class="dcard" onclick="quickGo('نيويورك (JFK)')">
+      <div style="width:100%;height:100%;background:linear-gradient(180deg,#2c3e6b 0%,#1a2340 100%);position:relative">
+        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 200 220">
+          <rect width="200" height="220" fill="#1a2a4a"/>
+          <rect y="60" width="200" height="80" fill="#243559"/>
+          <circle cx="150" cy="40" r="18" fill="#ffd166" opacity="0.7"/>
+          <g fill="#2a3f6e">
+            <rect x="10" y="90" width="18" height="130" rx="2"/>
+            <rect x="32" y="110" width="14" height="110" rx="2"/>
+            <rect x="50" y="85" width="22" height="135" rx="2"/>
+            <rect x="76" y="100" width="16" height="120" rx="2"/>
+            <rect x="96" y="75" width="12" height="145" rx="2"/>
+            <rect x="112" y="95" width="20" height="125" rx="2"/>
+            <rect x="136" y="105" width="15" height="115" rx="2"/>
+            <rect x="155" y="88" width="18" height="132" rx="2"/>
+            <rect x="177" y="115" width="13" height="105" rx="2"/>
+          </g>
+          <g fill="#3a5298" opacity="0.8">
+            <rect x="10" y="90" width="18" height="130" rx="2"/>
+            <rect x="50" y="85" width="22" height="135" rx="2"/>
+            <rect x="96" y="75" width="12" height="145" rx="2"/>
+          </g>
+          <g>
+            <rect x="11" y="95" width="3" height="3" fill="#ffd166" opacity="0.8"/>
+            <rect x="16" y="95" width="3" height="3" fill="#ffd166" opacity="0.6"/>
+            <rect x="11" y="102" width="3" height="3" fill="#ffd166" opacity="0.5"/>
+            <rect x="52" y="90" width="3" height="3" fill="#ffd166" opacity="0.8"/>
+            <rect x="58" y="98" width="3" height="3" fill="#ffd166" opacity="0.6"/>
+            <rect x="98" y="80" width="2" height="2" fill="#ffd166" opacity="0.9"/>
+            <rect x="113" y="100" width="3" height="3" fill="#ffd166" opacity="0.6"/>
+            <rect x="120" y="108" width="3" height="3" fill="#ffd166" opacity="0.5"/>
+            <rect x="157" y="93" width="3" height="3" fill="#ffd166" opacity="0.7"/>
+          </g>
+          <rect y="195" width="200" height="25" fill="#f0c96a"/>
+        </svg>
+        <div class="dcard-overlay">
+          <div class="dcard-city">نيويورك</div>
+          <div class="dcard-country">New York City · USA</div>
+          <div class="dcard-price">✦ من $950</div>
+        </div>
+      </div>
+    </div>
+    <div class="dcard" onclick="quickGo('لوس أنجلوس (LAX)')">
+      <div style="width:100%;height:100%;background:linear-gradient(180deg,#e8894a 0%,#c26228 50%,#8B4513 100%);position:relative">
+        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 200 220">
+          <rect width="200" height="220" fill="#d4824a"/>
+          <rect y="90" width="200" height="70" fill="#c07040"/>
+          <rect y="140" width="200" height="30" fill="#e8a870"/>
+          <circle cx="50" cy="55" r="28" fill="#ff8c42"/>
+          <circle cx="50" cy="55" r="22" fill="#ffb347"/>
+          <g stroke="#ff8c42" stroke-width="1.5" fill="none" opacity="0.6">
+            <line x1="50" y1="18" x2="50" y2="8"/>
+            <line x1="50" y1="92" x2="50" y2="102"/>
+            <line x1="13" y1="55" x2="3" y2="55"/>
+            <line x1="87" y1="55" x2="97" y2="55"/>
+          </g>
+          <rect y="160" width="200" height="60" fill="#e8c090"/>
+          <rect x="100" y="100" width="100" height="80" fill="none"/>
+          <rect x="110" y="115" width="22" height="65" fill="#c87820" rx="2"/>
+          <rect x="136" y="108" width="18" height="72" fill="#b86a18" rx="2"/>
+          <rect x="158" y="120" width="20" height="60" fill="#c87820" rx="2"/>
+          <rect x="182" y="112" width="16" height="68" fill="#b86a18" rx="2"/>
+          <g fill="rgba(255,200,100,0.5)">
+            <rect x="112" y="118" width="3" height="3"/>
+            <rect x="118" y="125" width="3" height="3"/>
+            <rect x="138" y="112" width="3" height="3"/>
+            <rect x="160" y="124" width="3" height="3"/>
+          </g>
+          <path d="M0,155 Q40,145 80,155 Q120,165 160,155 Q180,150 200,155 L200,165 L0,165Z" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+        <div class="dcard-overlay">
+          <div class="dcard-city">لوس أنجلوس</div>
+          <div class="dcard-country">Los Angeles · California</div>
+          <div class="dcard-price">✦ من $1,050</div>
+        </div>
+      </div>
+    </div>
+    <div class="dcard" onclick="quickGo('أورلاندو (MCO)')">
+      <div style="width:100%;height:100%;background:linear-gradient(180deg,#0d5c2e 0%,#083d1e 100%);position:relative">
+        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 200 220">
+          <rect width="200" height="220" fill="#0a4a25"/>
+          <rect y="80" width="200" height="50" fill="#1a6b3a"/>
+          <rect y="110" width="200" height="40" fill="#4db87a"/>
+          <rect y="140" width="200" height="20" fill="#7ee8a2"/>
+          <rect y="155" width="200" height="65" fill="#d4c88a"/>
+          <rect x="85" y="60" width="8" height="100" fill="#5c3d1e" rx="3"/>
+          <polygon points="89,60 65,85 113,85" fill="#2d7a4f" opacity="0.9"/>
+          <polygon points="89,60 60,100 118,100" fill="#3d9960" opacity="0.8"/>
+          <polygon points="89,60 68,115 110,115" fill="#2d7a4f" opacity="0.7"/>
+          <rect x="20" y="90" width="5" height="70" fill="#5c3d1e" rx="2"/>
+          <polygon points="22,90 8,108 37,108" fill="#2d7a4f" opacity="0.9"/>
+          <polygon points="22,90 5,120 40,120" fill="#3d9960" opacity="0.7"/>
+          <rect x="160" y="85" width="5" height="75" fill="#5c3d1e" rx="2"/>
+          <polygon points="162,85 148,103 177,103" fill="#2d7a4f" opacity="0.9"/>
+          <polygon points="162,85 145,118 180,118" fill="#3d9960" opacity="0.7"/>
+          <circle cx="140" cy="40" r="20" fill="#ffb347"/>
+          <path d="M0,145 Q50,133 100,145 Q150,157 200,145 L200,155 L0,155Z" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+        <div class="dcard-overlay">
+          <div class="dcard-city">أورلاندو</div>
+          <div class="dcard-country">Orlando · Florida, USA</div>
+          <div class="dcard-price">✦ من $920</div>
+        </div>
+      </div>
+    </div>
+    <div class="dcard" onclick="quickGo('شيكاغو (ORD)')">
+      <div style="width:100%;height:100%;position:relative;background:#1a2840">
+        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 200 220">
+          <rect width="200" height="220" fill="#1c2f4a"/>
+          <rect y="50" width="200" height="80" fill="#243659"/>
+          <rect y="100" width="200" height="50" fill="#2e4a70"/>
+          <path d="M0,108 Q40,95 80,108 Q120,121 160,108 Q180,101 200,108 L200,120 Q180,113 160,120 Q120,133 80,120 Q40,107 0,120Z" fill="rgba(100,180,255,0.3)"/>
+          <path d="M0,125 Q50,112 100,125 Q150,138 200,125 L200,135 L0,135Z" fill="rgba(100,180,255,0.2)"/>
+          <g fill="#2a4068">
+            <rect x="5" y="80" width="20" height="140" rx="2"/>
+            <rect x="30" y="95" width="15" height="125" rx="2"/>
+            <rect x="50" y="70" width="25" height="150" rx="2"/>
+            <rect x="80" y="88" width="18" height="132" rx="2"/>
+            <rect x="103" y="65" width="14" height="155" rx="2"/>
+            <rect x="122" y="82" width="22" height="138" rx="2"/>
+            <rect x="149" y="72" width="16" height="148" rx="2"/>
+            <rect x="170" y="90" width="20" height="130" rx="2"/>
+          </g>
+          <g fill="rgba(255,220,100,0.6)">
+            <rect x="7" y="84" width="3" height="3"/>
+            <rect x="13" y="91" width="3" height="3"/>
+            <rect x="52" y="74" width="3" height="3"/>
+            <rect x="59" y="82" width="3" height="3"/>
+            <rect x="105" y="69" width="3" height="3"/>
+            <rect x="124" y="86" width="3" height="3"/>
+            <rect x="151" y="76" width="3" height="3"/>
+          </g>
+          <rect y="200" width="200" height="20" fill="#aac4e8" opacity="0.3"/>
+        </svg>
+        <div class="dcard-overlay">
+          <div class="dcard-city">شيكاغو</div>
+          <div class="dcard-country">Chicago · Illinois, USA</div>
+          <div class="dcard-price">✦ من $880</div>
+        </div>
+      </div>
+    </div>
+    <div class="dcard" onclick="quickGo('واشنطن (DCA)')">
+      <div style="width:100%;height:100%;position:relative;background:#2c3e50">
+        <svg width="100%" height="100%" style="position:absolute;inset:0" viewBox="0 0 200 220">
+          <rect width="200" height="220" fill="#2a3850"/>
+          <rect y="60" width="200" height="90" fill="#3a5070"/>
+          <rect y="130" width="200" height="50" fill="#5a8080"/>
+          <rect y="170" width="200" height="50" fill="#c8d8b0"/>
+          <rect x="85" y="40" width="30" height="180" fill="#d4cfc4"/>
+          <polygon points="100,15 85,40 115,40" fill="#e8e0d0"/>
+          <rect x="78" y="60" width="44" height="4" fill="#c0b8a8"/>
+          <rect x="72" y="80" width="56" height="4" fill="#c0b8a8"/>
+          <rect x="66" y="100" width="68" height="4" fill="#c0b8a8"/>
+          <rect x="60" y="120" width="80" height="4" fill="#c0b8a8"/>
+          <rect x="40" y="135" width="120" height="8" fill="#b8b0a0"/>
+          <rect x="30" y="143" width="140" height="27" fill="#a8a090"/>
+          <rect y="165" width="200" height="5" fill="#98907e"/>
+          <path d="M0,130 Q50,118 100,130 Q150,142 200,130 L200,140 L0,140Z" fill="rgba(255,255,255,0.1)"/>
+          <circle cx="160" cy="50" r="15" fill="#ffd166" opacity="0.8"/>
+        </svg>
+        <div class="dcard-overlay">
+          <div class="dcard-city">واشنطن</div>
+          <div class="dcard-country">Washington D.C. · USA</div>
+          <div class="dcard-price">✦ من $870</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-grid">
+    <div class="svc"><div class="svc-ico">🛡</div><div class="svc-name">حجز آمن 100%</div><div class="svc-desc">حماية SSL بنكية على كل المعاملات</div></div>
+    <div class="svc"><div class="svc-ico">✈</div><div class="svc-name">تغيير مجاني</div><div class="svc-desc">تعديل حجزك حتى 48 ساعة قبل الرحلة</div></div>
+    <div class="svc"><div class="svc-ico">⚡</div><div class="svc-name">تذكرة فورية</div><div class="svc-desc">تذكرتك الإلكترونية خلال ثوانٍ</div></div>
+    <div class="svc"><div class="svc-ico">★</div><div class="svc-name">نقاط المكافآت</div><div class="svc-desc">اكسب نقاطاً مع كل رحلة</div></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results-section">
+  <div class="res-header">
+    <div class="res-title" id="res-title">الرحلات المتاحة</div>
+    <div class="filter-bar">
+      <button class="fbtn on">الأفضل</button>
+      <button class="fbtn">الأرخص</button>
+      <button class="fbtn">الأسرع</button>
+      <button class="fbtn">مباشر فقط</button>
+    </div>
+  </div>
+  <div id="flist"></div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking-section">
+  <button class="bk-back" onclick="goBackResults()">← العودة للنتائج</button>
+  <div class="bk-layout">
+    <div class="bk-main">
+      <div class="bk-header">
+        <div class="bk-header-title">أتمم حجزك</div>
+        <div class="bk-header-sub">خطوات بسيطة للحصول على تذكرتك</div>
+        <div class="bk-flight-strip" id="bk-flight-strip"></div>
+      </div>
+      <div class="bk-body">
+        <div class="step-indicator" id="step-ind">
+          <div class="step"><div class="step-num cur" id="sn1">1</div><div class="step-lbl cur" id="sl1">بياناتك</div></div>
+          <div class="step-line" id="sline1"></div>
+          <div class="step"><div class="step-num todo" id="sn2">2</div><div class="step-lbl todo" id="sl2">جواز السفر</div></div>
+          <div class="step-line" id="sline2"></div>
+          <div class="step"><div class="step-num todo" id="sn3">3</div><div class="step-lbl todo" id="sl3">الدفع</div></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-view on" id="sv1">
+          <div class="form-sec-title">بيانات الحجز الأساسية</div>
+          <div class="frow">
+            <div class="fg"><label class="fl">الاسم الأول</label><input class="fi" id="fn" placeholder="محمد"></div>
+            <div class="fg"><label class="fl">اسم العائلة</label><input class="fi" id="ln" placeholder="أحمد"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label class="fl">البريد الإلكتروني</label><input class="fi" id="em" type="email" placeholder="email@example.com"></div>
+            <div class="fg"><label class="fl">رقم الهاتف</label><input class="fi" id="ph" placeholder="+20 100 000 0000"></div>
+          </div>
+          <div class="fg"><label class="fl">العنوان (اختياري)</label><input class="fi" id="addr" placeholder="القاهرة، مصر"></div>
+          <button class="next-btn" onclick="goStep(2)">التالي: جواز السفر ←</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-view" id="sv2">
+          <div class="form-sec-title">تفاصيل جواز السفر</div>
+          <div class="frow">
+            <div class="fg"><label class="fl">رقم جواز السفر</label><input class="fi" id="pp" placeholder="A12345678"></div>
+            <div class="fg"><label class="fl">الجنسية</label><input class="fi" id="nat" placeholder="مصري / Egyptian"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label class="fl">تاريخ الميلاد</label><input type="date" class="fi" id="dob"></div>
+            <div class="fg"><label class="fl">الجنس</label>
+              <select class="fi" id="gender" style="appearance:none">
+                <option>ذكر</option><option>أنثى</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label class="fl">تاريخ إصدار الجواز</label><input type="date" class="fi" id="piss"></div>
+            <div class="fg"><label class="fl">تاريخ انتهاء الجواز</label><input type="date" class="fi" id="pexp"></div>
+          </div>
+          <div class="fg"><label class="fl">جهة الإصدار</label><input class="fi" id="pauth" placeholder="وزارة الداخلية المصرية"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <button class="prev-btn" onclick="goStep(1)">← السابق</button>
+            <button class="next-btn" onclick="goStep(3)">التالي: الدفع ←</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-view" id="sv3">
+          <div class="form-sec-title">بيانات الدفع الآمن</div>
+          <div class="fg">
+            <label class="fl">رقم البطاقة</label>
+            <div class="card-input-group">
+              <span class="card-type" id="card-ico">💳</span>
+              <input class="fi card-inp" id="cc" placeholder="0000  0000  0000  0000" maxlength="19" oninput="fmtCard(this)">
+            </div>
+          </div>
+          <div class="frow3">
+            <div class="fg"><label class="fl">الاسم على البطاقة</label><input class="fi" id="cname" placeholder="Mohamed Ahmed"></div>
+            <div class="fg"><label class="fl">انتهاء الصلاحية</label><input class="fi" id="cexp" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"></div>
+            <div class="fg"><label class="fl">CVV</label><input class="fi" id="cvv" placeholder="123" maxlength="4"></div>
+          </div>
+          <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:12px 14px;font-size:12px;color:#0369a1;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <span style="font-size:16px">🔒</span> بياناتك محمية بتشفير SSL-256 بنكي — لا نحتفظ ببيانات بطاقتك
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <button class="prev-btn" onclick="goStep(2)">← السابق</button>
+            <button class="next-btn" onclick="doBook()">✔ تأكيد الحجز والدفع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="order-sidebar">
+        <div class="os-header">
+          <div class="os-title">ملخص طلبك</div>
+          <div class="os-sub" id="os-sub-lbl">تفاصيل الرحلة والسعر</div>
+        </div>
+        <div class="os-body">
+          <div class="os-flight" id="os-flight-box"></div>
+          <div class="oc-pax-list" id="os-pax"></div>
+          <div class="os-divider"></div>
+          <div class="os-total-row">
+            <div class="os-total-lbl">الإجمالي الكلي</div>
+            <div class="os-total-price" id="os-total">$0</div>
+          </div>
+          <div class="trust-badges">
+            <span class="tbadge"><span class="tbadge-dot"></span> حجز مؤكد فوري</span>
+            <span class="tbadge"><span class="tbadge-dot"></span> استرداد كامل</span>
+            <span class="tbadge"><span class="tbadge-dot"></span> دعم 24/7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRM -->
+<section id="confirm-section">
+  <div class="conf-wrap">
+    <div class="conf-check">✓</div>
+    <div class="conf-title">تم الحجز بنجاح!</div>
+    <div class="conf-sub" id="conf-sub-text"></div>
+    <div class="e-ticket" id="e-ticket-box"></div>
+    <div id="barcode-wrap" style="margin-bottom:24px"></div>
+    <button class="new-btn" onclick="resetAll()">احجز رحلة جديدة</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Sky<span>Wave</span></div>
+      <p class="footer-desc">شريكك المثالي للسفر منذ 2009 — رحلات إلى أكثر من 500 وجهة حول العالم بأعلى معايير الجودة والأمان</p>
+    </div>
+    <div>
+      <div class="footer-col-h">الرحلات</div>
+      <ul class="footer-links">
+        <li><a href="#">رحلات داخلية</a></li>
+        <li><a href="#">رحلات دولية</a></li>
+        <li><a href="#">الرحلات المميزة</a></li>
+        <li><a href="#">رحلات جماعية</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">المساعدة</div>
+      <ul class="footer-links">
+        <li><a href="#">تتبع الحجز</a></li>
+        <li><a href="#">إلغاء التذكرة</a></li>
+        <li><a href="#">سياسة الأمتعة</a></li>
+        <li><a href="#">استرداد المبالغ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-h">الشركة</div>
+      <ul class="footer-links">
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">الوظائف</a></li>
+        <li><a href="#">اتصل بنا</a></li>
+        <li><a href="#">الشراكات</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 SkyWave Airlines. جميع الحقوق محفوظة.</div>
+    <div class="footer-disc">هذا الموقع نموذج وهمي تجريبي — لا تُستخدم بيانات حقيقية</div>
+  </div>
+</footer>
+
+<script>
+const FLIGHTS=[
+  {id:'SW101',al:'SkyWave Air',code:'SW',alc:'al1',dep:'09:30',arr:'18:45',dur:'13س 15د',stops:'مباشر',base:1250,tags:[['g','أفضل قيمة'],['b','وجبة مجانية'],['b','مقعد XL']]},
+  {id:'EK701',al:'Emirates Sky',code:'EK',alc:'al2',dep:'02:15',arr:'13:20',dur:'15س 05د',stops:'توقف دبي',base:1450,tags:[['g','الأعلى تقييماً'],['o','توقف 2س']]},
+  {id:'SW205',al:'SkyWave Premium',code:'SP',alc:'al3',dep:'14:00',arr:'23:20',dur:'13س 20د',stops:'مباشر',base:1180,tags:[['g','الأكثر حجزاً'],['b','WiFi مجاني']]},
+  {id:'TK850',al:'Turkish Sky',code:'TK',alc:'al4',dep:'22:00',arr:'08:15+1',dur:'14س 15د',stops:'توقف إسطنبول',base:890,tags:[['g','الأقل سعراً'],['o','توقف 1.5س']]},
+];
+const MUL={'اقتصادية':1,'أعمال':2.5,'الأولى':4.2};
+const D={adults:1,kids:0,cls:'اقتصادية'};
+let selF=null,curStep=1;
+
+function setTab(el){document.querySelectorAll('.sp-tab').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function setCls(el,c){document.querySelectorAll('.cls-btn').forEach(b=>b.classList.remove('on'));el.classList.add('on');D.cls=c}
+function chg(k,d){if(k==='a'){D.adults=Math.max(1,Math.min(50,D.adults+d));document.getElementById('an').textContent=D.adults}else{D.kids=Math.max(0,Math.min(20,D.kids+d));document.getElementById('kn').textContent=D.kids}}
+function swapCities(){const a=document.getElementById('from-in'),b=document.getElementById('to-in');[a.value,b.value]=[b.value,a.value]}
+function quickGo(city){document.getElementById('to-in').value=city;document.getElementById('search-panel').scrollIntoView({behavior:'smooth'})}
+
+function show(id){document.getElementById(id).style.display='block'}
+function hide(id){document.getElementById(id).style.display='none'}
+
+function doSearch(){
+  const from=document.getElementById('from-in').value||'القاهرة (CAI)';
+  const to=document.getElementById('to-in').value||'ميامي (MIA)';
+  const total=D.adults+D.kids;
+  document.getElementById('res-title').textContent=`${FLIGHTS.length} رحلات متاحة · ${from.split('(')[0].trim()} → ${to.split('(')[0].trim()} · ${total} مسافر`;
+  const list=document.getElementById('flist');
+  list.innerHTML='';
+  FLIGHTS.forEach((f,i)=>{
+    const m=MUL[D.cls]||1;
+    const pp=Math.round(f.base*m);
+    const tot=Math.round(pp*(D.adults+D.kids));
+    const perP=Math.round(f.base*m);
+    const featured=i===0?`<div class="fcard-top-badge">⭐ الخيار الأمثل لرحلتك</div>`:'';
+    const tags=f.tags.map(t=>`<span class="ftag ${t[0]}">${t[1]}</span>`).join('');
+    list.innerHTML+=`<div class="fcard${i===0?' top-pick':''}">
+      ${featured}
+      <div class="fcard-body">
+        <div class="fcard-airline">
+          <div class="al-badge ${f.alc}">${f.code}</div>
+          <div><div class="al-name">${f.al}</div><div class="al-num">رحلة ${f.id}</div></div>
+        </div>
+        <div class="fcard-route">
+          <div style="text-align:center"><div class="rt">${f.dep}</div><div class="rc">${from.split('(')[1]?.replace(')','')}</div></div>
+          <div class="rline-wrap">
+            <div class="rdur">${f.dur}</div>
+            <div class="rline"><span class="rplane-ico">✈</span></div>
+            <div class="rstop">${f.stops}</div>
+          </div>
+          <div style="text-align:center"><div class="rt">${f.arr}</div><div class="rc">${to.split('(')[1]?.replace(')','')}</div></div>
+        </div>
+        <div class="fcard-price">
+          <div class="price-per">السعر / شخص</div>
+          <div class="price-main">$${perP.toLocaleString()}</div>
+          <div class="price-total">المجموع: $${tot.toLocaleString()}</div>
+          <button class="book-btn" onclick="openBook('${f.id}')">احجز الآن</button>
+        </div>
+      </div>
+      <div class="fcard-tags">${tags}</div>
+    </div>`;
+  });
+  hide('destinations');hide('services');
+  show('results-section');
+  document.getElementById('results-section').scrollIntoView({behavior:'smooth'});
+}
+
+function openBook(id){
+  selF=FLIGHTS.find(f=>f.id===id);
+  const m=MUL[D.cls]||1;
+  const pp=Math.round(selF.base*m);
+  const tot=Math.round(pp*(D.adults+D.kids));
+  const from=document.getElementById('from-in').value.split('(')[0].trim();
+  const to=document.getElementById('to-in').value.split('(')[0].trim();
+  document.getElementById('bk-flight-strip').innerHTML=`
+    <div><div class="bfs-city">${from}</div><div class="bfs-det">${selF.dep} · ${selF.al}</div></div>
+    <span class="bfs-arrow">→</span>
+    <div style="text-align:left"><div class="bfs-city">${to}</div><div class="bfs-det">${selF.arr} · ${selF.dur}</div></div>`;
+  document.getElementById('os-sub-lbl').textContent=`${selF.al} · ${selF.id}`;
+  document.getElementById('os-flight-box').innerHTML=`
+    <div class="os-flight-route"><span class="os-city">${from}</span><span class="os-arr">→</span><span class="os-city">${to}</span></div>
+    <div class="os-row"><span>${selF.dep} — ${selF.arr}</span><span>${selF.dur}</span></div>
+    <div class="os-row"><span>${selF.stops}</span><span>${D.cls}</span></div>`;
+  let paxH='';
+  for(let i=1;i<=D.adults;i++)paxH+=`<div class="os-pax-item"><span class="os-pax-lbl">بالغ ${i}</span><span>$${pp.toLocaleString()}</span></div>`;
+  for(let i=1;i<=D.kids;i++)paxH+=`<div class="os-pax-item"><span class="os-pax-lbl">طفل ${i}</span><span>$${Math.round(pp*0.75).toLocaleString()}</span></div>`;
+  document.getElementById('os-pax').innerHTML=paxH;
+  document.getElementById('os-total').textContent='$'+tot.toLocaleString();
+  goStep(1);
+  hide('results-section');
+  show('booking-section');
+  document.getElementById('booking-section').scrollIntoView({behavior:'smooth'});
+}
+
+function goStep(n){
+  curStep=n;
+  [1,2,3].forEach(i=>{
+    document.getElementById('sv'+i).classList.toggle('on',i===n);
+    const sn=document.getElementById('sn'+i);
+    const sl=document.getElementById('sl'+i);
+    if(i<n){sn.className='step-num done';sn.textContent='✓';sl.className='step-lbl done'}
+    else if(i===n){sn.className='step-num cur';sn.textContent=i;sl.className='step-lbl cur'}
+    else{sn.className='step-num todo';sn.textContent=i;sl.className='step-lbl todo'}
+  });
+  [1,2].forEach(i=>{document.getElementById('sline'+i).className='step-line'+(i<n?' done':'')});
+}
+
+function goBackResults(){hide('booking-section');show('results-section');document.getElementById('results-section').scrollIntoView({behavior:'smooth'})}
+
+function doBook(){
+  const fn=document.getElementById('fn').value||'المسافر';
+  const em=document.getElementById('em').value||'—';
+  const m=MUL[D.cls]||1;
+  const pp=Math.round(selF.base*m);
+  const tot=Math.round(pp*(D.adults+D.kids));
+  const ref='SW'+Date.now().toString(36).toUpperCase().slice(-8);
+  const dep=document.getElementById('dep-in').value||'—';
+  const from=document.getElementById('from-in').value.split('(')[0].trim();
+  const to=document.getElementById('to-in').value.split('(')[0].trim();
+  document.getElementById('conf-sub-text').innerHTML=`مرحباً <strong>${fn}</strong>! تم تأكيد حجزك بنجاح 🎉<br>سيصلك تذكرتك الإلكترونية على <strong>${em}</strong> خلال دقيقتين.`;
+  const bcBars=Array.from({length:40},()=>`<div class="bc-bar" style="width:${Math.random()<0.5?2:3}px;opacity:${0.4+Math.random()*0.5}"></div>`).join('');
+  document.getElementById('e-ticket-box').innerHTML=`
+    <div class="et-header">
+      <div><div class="et-airline">${selF.al}</div><div style="font-size:12px;color:var(--muted)">تذكرة إلكترونية رسمية</div></div>
+      <div style="text-align:left"><div class="et-ref">رقم الحجز</div><div class="et-refnum">${ref}</div></div>
+    </div>
+    <div class="et-route">
+      <div><div class="et-city">${from}</div><div class="et-code">${selF.dep}</div></div>
+      <div class="et-arrow" style="flex:1;text-align:center">✈</div>
+      <div style="text-align:left"><div class="et-city">${to}</div><div class="et-code">${selF.arr}</div></div>
+    </div>
+    <div class="et-row"><span class="et-row-lbl">رقم الرحلة</span><span class="et-row-val">${selF.id}</span></div>
+    <div class="et-row"><span class="et-row-lbl">تاريخ السفر</span><span class="et-row-val">${dep}</span></div>
+    <div class="et-row"><span class="et-row-lbl">عدد المسافرين</span><span class="et-row-val">${D.adults+D.kids} مسافر</span></div>
+    <div class="et-row"><span class="et-row-lbl">الدرجة</span><span class="et-row-val">${D.cls}</span></div>
+    <div class="et-row"><span class="et-row-lbl">المدة</span><span class="et-row-val">${selF.dur} · ${selF.stops}</span></div>
+    <div class="et-total"><span class="et-total-lbl">الإجمالي المدفوع</span><span class="et-total-price">$${tot.toLocaleString()}</span></div>
+    <div class="barcode">${bcBars}</div>`;
+  hide('booking-section');
+  show('confirm-section');
+  document.getElementById('confirm-section').scrollIntoView({behavior:'smooth'});
+}
+
+function resetAll(){hide('confirm-section');show('destinations');show('services');window.scrollTo({top:0,behavior:'smooth'})}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').slice(0,16);el.value=v.replace(/(.{4})/g,'$1  ').trim();const ico=document.getElementById('card-ico');ico.textContent=v[0]==='4'?'💳':v[0]==='5'?'💳':'💳'}
+function fmtExp(el){let v=el.value.replace(/\D/g,'');if(v.length>=2)v=v.slice(0,2)+'/'+v.slice(2,4);el.value=v}
+
+const td=new Date();
+const dep=new Date(td);dep.setDate(dep.getDate()+12);
+const ret=new Date(td);ret.setDate(ret.getDate()+19);
+document.getElementById('dep-in').value=dep.toISOString().split('T')[0];
+document.getElementById('ret-in').value=ret.toISOString().split('T')[0];
+</script>
